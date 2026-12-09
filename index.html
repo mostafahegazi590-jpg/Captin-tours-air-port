@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B1221" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="كابتن تورز" />
+  <title>كابتن تورز | Captin Tours</title>
+  <style>
+    :root {
+      --accent: #2563EB;
+      --accent-glow: #38BDF8;
+      --accent-deep: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --navy: #0B1221;
+      --navy-2: #162038;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #059669;
+      --green-glow: #34D399;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-glow: #F87171;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-glow: #FBBF24;
+      --amber-soft: #FFFBEB;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --radius: 18px;
+      --shadow-sm: 0 4px 16px rgba(11, 18, 33, 0.06);
+      --shadow-md: 0 14px 32px -8px rgba(11, 18, 33, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* ================= SPLASH SCREEN (3 SECONDS) ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, #1E293B 0%, #0B1221 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-emblem {
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.45);
+      animation: emblemFloat 1.5s infinite alternate ease-in-out;
+      margin-bottom: 22px;
+    }
+
+    @keyframes emblemFloat {
+      from { transform: translateY(0) scale(0.97); }
+      to { transform: translateY(-7px) scale(1.03); }
+    }
+
+    .splash-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .splash-en {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--accent-glow);
+      margin-top: 4px;
+    }
+
+    .splash-sub {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 10px;
+    }
+
+    .splash-loader {
+      width: 190px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 26px;
+    }
+
+    .splash-loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #38BDF8);
+      animation: barFill 3s linear forwards;
+    }
+
+    @keyframes barFill {
+      to { width: 100%; }
+    }
+
+    /* ================= LUMINOUS POP & GLOW PRESS EFFECT ================= */
+    .pop-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .pop-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.35);
+    }
+
+    .pop-btn:active,
+    .pop-btn.pressed-glow {
+      transform: scale(0.94);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.85), inset 0 0 14px rgba(255, 255, 255, 0.55);
+      filter: brightness(1.12);
+    }
+
+    .pop-btn.luminous-pop {
+      animation: luminousPopAnim 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes luminousPopAnim {
+      0% {
+        transform: scale(0.93);
+        box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+      }
+      45% {
+        transform: scale(1.04);
+        box-shadow: 0 0 32px rgba(56, 189, 248, 0.9), 0 12px 26px rgba(37, 99, 235, 0.45);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(125, 211, 252, 0.45) 60%, transparent 100%);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--accent-glow);
+      box-shadow: 0 6px 24px rgba(11, 18, 33, 0.25);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    .brand-box h1 {
+      font-size: 17px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .brand-box span {
+      font-size: 11px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px #34D399;
+      display: inline-block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-chat-pill {
+      background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .logout-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= LAYOUT & CARDS ================= */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card-featured {
+      border-top: 4px solid var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= MANAGER HERO, BACK BAR & ICON TILES ================= */
+    .mgr-hero-bar {
+      background: linear-gradient(135deg, #0B1221 0%, #172554 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mgr-hero-info h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .mgr-hero-info p {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .mgr-kpis {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 8px 14px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-glow);
+    }
+
+    .kpi-box span {
+      font-size: 10px;
+      color: #CBD5E1;
+    }
+
+    .mgr-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mgr-back-btn {
+      background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.45);
+    }
+
+    .mgr-active-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .mgr-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .mgr-icon-tile {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mgr-icon-tile:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.25);
+    }
+
+    .mgr-icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .ic-live { background: var(--green-soft); color: var(--green); }
+    .ic-sphinx { background: var(--accent-soft); color: var(--accent-deep); }
+    .ic-airport-arch { background: var(--indigo-soft); color: var(--indigo); }
+    .ic-driver-arch { background: #F0F9FF; color: #0369A1; }
+    .ic-invite { background: #FCE7F3; color: #BE185D; }
+    .ic-users { background: #F1F5F9; color: var(--navy); }
+    .ic-alert { background: var(--amber-soft); color: var(--amber); }
+
+    .mgr-icon-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .mgr-icon-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mgr-panel-anim {
+      animation: panelFade 0.22s ease;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SUB-TABS FOR AIRPORT ARCHIVES ================= */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    /* ================= ROLE SELECTOR & INPUTS ================= */
+    .role-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #E2E8F0;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .role-option {
+      padding: 12px 8px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .role-option.active {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .quick-bar {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quick-bar-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      background: var(--surface);
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .quick-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 13px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-dark {
+      background: linear-gradient(135deg, #1E293B 0%, #0B1221 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(11, 18, 33, 0.45);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -4px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #F87171 0%, #DC2626 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .dispatch-actions-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    /* ================= DRIVER HERO & ATTENDANCE ================= */
+    .driver-banner {
+      background: linear-gradient(145deg, #0B1221 0%, #172554 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 26px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .attend-ring {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.16);
+      background: #1E293B;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .attend-ring.present {
+      background: linear-gradient(145deg, #34D399 0%, #047857 100%);
+      border-color: #A7F3D0;
+      box-shadow: 0 0 38px rgba(52, 211, 153, 0.7);
+    }
+
+    /* ================= LIVE QUEUE PANELS ================= */
+    .live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .live-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #1E293B;
+      box-shadow: var(--shadow-md);
+    }
+
+    .live-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+    }
+
+    .live-tag {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #EF4444;
+      animation: blinkDot 0.9s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .queue-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .queue-item.first {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--accent-glow);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .queue-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .call-driver-btn {
+      background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .rank-circle {
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      color: #FFFFFF;
+      font-weight: 900;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      margin-left: 6px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .car-plate-tag {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* ================= TEAM CHAT MODAL BOX ================= */
+    .chat-messages-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chat-msg-bubble {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-msg-bubble.mine {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .chat-msg-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .chat-compose-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ================= STATS & TABLES ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-tile {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-number {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: #F8FAFC;
+      font-weight: 800;
+      color: #475569;
+      font-size: 12px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent-border); }
+
+    /* ================= PERSISTENT INCOMING TRIP OVERLAY ================= */
+    .overlay-alert {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 33, 0.92);
+      z-index: 9000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .overlay-alert.show { display: flex; }
+
+    .alert-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 3px solid var(--accent-glow);
+      border-radius: 24px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.45);
+      animation: urgentPulse 1.4s infinite alternate;
+    }
+
+    @keyframes urgentPulse {
+      from { box-shadow: 0 0 25px rgba(56, 189, 248, 0.3); }
+      to { box-shadow: 0 0 55px rgba(56, 189, 248, 0.7); }
+    }
+
+    .trip-details-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .trip-price-big {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--green);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 33, 0.72);
+      z-index: 8000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-panel {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SPLASH SCREEN (3 SECONDS) ================= -->
+  <div id="splash-screen">
+    <div class="splash-emblem">
+      <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="25" width="52" height="20" rx="8" fill="#0B1221"/>
+        <path d="M14 25L21 13H43L50 25H14Z" fill="#0B1221"/>
+        <circle cx="19" cy="46" r="6.5" fill="#38BDF8" stroke="#0B1221" stroke-width="3"/>
+        <circle cx="45" cy="46" r="6.5" fill="#38BDF8" stroke="#0B1221" stroke-width="3"/>
+        <path d="M26 18.5H38" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="splash-title">كابتن تورز</div>
+    <div class="splash-en">CAPTIN TOURS</div>
+    <div class="splash-sub">منظومة إدارة حركة المطارات والليموزين</div>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  </div>
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-mark">CT</div>
+      <div>
+        <h1>كابتن تورز</h1>
+        <span><i class="live-dot"></i> تزامن لحظي وأرشيف موثق</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="team-chat-pill pop-btn hidden" id="team-chat-btn" onclick="openTeamChatModal()">
+        💬 تواصل مع الفريق
+      </button>
+      <button type="button" class="logout-pill pop-btn hidden" id="logout-btn" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= LOGIN SCREEN ================= -->
+    <section id="login-view" class="card card-featured">
+      <div class="card-header">
+        <span>تسجيل الدخول إلى النظام</span>
+        <span class="badge badge-blue">Captin Tours</span>
+      </div>
+
+      <div class="role-switcher">
+        <div class="role-option pop-btn active" data-role="driver" onclick="selectLoginRole('driver')">السائق</div>
+        <div class="role-option pop-btn" data-role="rep" onclick="selectLoginRole('rep')">مندوب المطار</div>
+        <div class="role-option pop-btn" data-role="manager" onclick="selectLoginRole('manager')">مدير التشغيل</div>
+      </div>
+
+      <div class="quick-bar">
+        <div class="quick-bar-title">دخول سريع للتجربة:</div>
+        <div class="quick-list">
+          <button type="button" class="quick-chip pop-btn" onclick="quickFill('manager', '01200000301', 'MG#301', 'الكل')">مدير التشغيل</button>
+          <button type="button" class="quick-chip pop-btn" onclick="quickFill('rep', '01120000203', 'RP#203', 'مطار سفنكس الدولي')">مندوب سفنكس</button>
+          <button type="button" class="quick-chip pop-btn" onclick="quickFill('rep', '01120000201', 'RP#201', 'مطار القاهرة الدولي')">مندوب القاهرة</button>
+          <button type="button" class="quick-chip pop-btn" onclick="quickFill('driver', '01010000103', 'CT#103', 'مطار سفنكس الدولي')">سائق سفنكس</button>
+          <button type="button" class="quick-chip pop-btn" onclick="quickFill('driver', '01010000101', 'CT#101', 'مطار القاهرة الدولي')">سائق القاهرة</button>
+        </div>
+      </div>
+
+      <div class="field" id="login-airport-group">
+        <label>المطار / موقع العمل</label>
+        <select id="login-airport">
+          <option value="مطار القاهرة الدولي">مطار القاهرة الدولي</option>
+          <option value="مطار سفنكس الدولي">مطار سفنكس الدولي</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="login-phone" placeholder="01xxxxxxxxx" />
+      </div>
+
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input type="password" id="login-pin" placeholder="••••••••" />
+      </div>
+
+      <button type="button" class="btn btn-primary pop-btn" onclick="handleLogin()">دخول النظام</button>
+    </section>
+
+    <!-- ================= DRIVER SCREEN ================= -->
+    <section id="driver-view" class="hidden">
+      <div class="driver-banner">
+        <div style="font-size:16px; font-weight:800;" id="driver-welcome">أهلاً كابتن</div>
+        <div style="font-size:12px; color:#CBD5E1; margin-top:4px;" id="driver-car-tag"></div>
+        <div style="font-size:13px; color:var(--accent-glow); margin-top:3px; font-weight:700;" id="driver-airport-tag"></div>
+        <button type="button" class="attend-ring pop-btn" id="driver-attend-btn" onclick="toggleDriverAttendance()">
+          <span style="font-size:26px;">●</span>
+          <span id="attend-btn-text">تسجيل حضور</span>
+        </button>
+        <div id="driver-attend-info" style="font-size:12px; color:#94A3B8;">اضغط لتسجيل الحضور والدخول في الدور بأسبقية الوقت</div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn btn-primary btn-sm pop-btn" onclick="openTeamChatModal()">💬 تواصل مع الفريق (مندوب / مدير)</button>
+        </div>
+      </div>
+
+      <div class="live-box" style="margin-bottom:18px;">
+        <div class="live-box-head">
+          <strong>الحضور المباشر في الدور</strong>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <div id="driver-live-queue"></div>
+      </div>
+
+      <div class="card card-featured">
+        <div class="card-header">
+          <span>أرشيف مشاوير اليوم (مقفل - التعديل لمدير التشغيل فقط)</span>
+          <span class="badge badge-blue">محدث لحظياً</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-number" id="driver-today-count">0</div>
+            <div class="stat-caption">عدد مشاوير اليوم</div>
+          </div>
+          <div class="stat-tile" style="background: var(--green-soft); border-color: #A7F3D0;">
+            <div class="stat-number" id="driver-today-total" style="color: var(--green);">0 ج.م</div>
+            <div class="stat-caption">إجمالي السعر اليومي</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>مندوب المطار</th>
+                <th>رقم السيارة</th>
+                <th>من</th>
+                <th>إلى</th>
+                <th>السعر</th>
+                <th>التاريخ والوقت</th>
+              </tr>
+            </thead>
+            <tbody id="driver-archive-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AIRPORT REP SCREEN ================= -->
+    <section id="rep-view" class="hidden">
+      <div class="card card-featured">
+        <div class="card-header">
+          <span id="rep-header-title">مندوب المطار</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-indigo pop-btn" onclick="openTeamChatModal()">💬 تواصل مع الفريق</button>
+            <button type="button" class="btn btn-sm btn-success pop-btn" id="rep-attend-btn" onclick="toggleRepAttendance()">تسجيل حضور المندوب</button>
+          </div>
+        </div>
+        <div id="rep-attend-status" style="font-size:12px; color:var(--muted); margin-bottom:14px;">الحالة: غير مسجل حضور</div>
+
+        <div class="field">
+          <label>من (نقطة الانطلاق - نفس مطار المندوب تلقائياً)</label>
+          <input type="text" id="trip-from" placeholder="مطار القاهرة الدولي / مطار سفنكس الدولي" />
+        </div>
+        <div class="field">
+          <label>إلى (الوجهة من نفس المطار)</label>
+          <input type="text" id="trip-to" placeholder="مثال: الشيخ زايد / الأهرامات / التجمع" />
+        </div>
+        <div class="field">
+          <label>سعر الرحلة (ج.م)</label>
+          <input type="number" id="trip-price" placeholder="500" />
+        </div>
+
+        <div class="dispatch-actions-row">
+          <button type="button" class="btn btn-primary pop-btn" onclick="dispatchTrip()">إرسال الرحلة لصاحب الدور الأول</button>
+          <button type="button" class="btn btn-indigo pop-btn" onclick="openAssignSpecificDriverModal()">🚘 تشغيلة لسائق معين</button>
+        </div>
+      </div>
+
+      <div id="rep-pending-card" class="card hidden" style="border: 1.5px solid var(--amber); background: var(--amber-soft);">
+        <div class="card-header">
+          <span>في انتظار موافقة السائق...</span>
+          <span class="badge badge-amber">تنبيه مستمر</span>
+        </div>
+        <p id="rep-pending-details" style="font-size:13px; margin-bottom:12px;"></p>
+        <div id="rep-pending-call-wrap" style="margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-danger pop-btn" onclick="cancelAndPassNext()">إلغاء وتمرير الدور للسائق التالي</button>
+      </div>
+
+      <div class="live-box" style="margin-bottom:18px;">
+        <div class="live-box-head">
+          <strong>طابور السائقين المتواجدين الآن (اتصال مباشر)</strong>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <div id="rep-live-queue"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>سجل الرحلات المؤكدة (مقفل - التعديل لمدير التشغيل فقط)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>السائق</th>
+                <th>رقم السيارة</th>
+                <th>المسار</th>
+                <th>السعر</th>
+                <th>التاريخ والوقت</th>
+              </tr>
+            </thead>
+            <tbody id="rep-trips-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OPERATIONS MANAGER DASHBOARD ================= -->
+    <section id="manager-view" class="hidden">
+
+      <div class="mgr-hero-bar">
+        <div class="mgr-hero-info">
+          <h2 id="mgr-welcome-name">لوحة تحكم مدير التشغيل</h2>
+          <p>التعديل والحذف والتقفيل حصراً لمدير التشغيل • اضغط على زر لعرض محتواه فقط</p>
+        </div>
+        <div class="mgr-kpis">
+          <div class="kpi-box">
+            <strong id="kpi-live-drivers">0</strong>
+            <span>سائق في الدور</span>
+          </div>
+          <div class="kpi-box">
+            <strong id="kpi-total-trips">0</strong>
+            <span>إجمالي المشاوير</span>
+          </div>
+          <div class="kpi-box">
+            <strong id="kpi-total-revenue">0 ج.م</strong>
+            <span>إجمالي المبالغ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Interactive Icon Tiles (Shown ONLY when no single section is opened) -->
+      <div id="mgr-home-grid" class="mgr-icons-grid mgr-panel-anim">
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-live" data-title="متابعة المطارات Live" onclick="openManagerSection('sec-live', 'متابعة المطارات Live')">
+          <div class="mgr-icon-circle ic-live">📡</div>
+          <div class="mgr-icon-title">متابعة المطارات Live</div>
+          <div class="mgr-icon-sub" id="tile-sub-live">القاهرة وسفنكس</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-sphinx" data-title="تقفيل يومية سفنكس" onclick="openManagerSection('sec-sphinx', 'تقفيل يومية سفنكس')">
+          <div class="mgr-icon-circle ic-sphinx">🔒</div>
+          <div class="mgr-icon-title">تقفيل يومية سفنكس</div>
+          <div class="mgr-icon-sub" id="tile-sub-sphinx">حساب واعتماد اليوم</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-airports" data-title="أرشيف كل مطار" onclick="openManagerSection('sec-airports', 'أرشيف كل مطار')">
+          <div class="mgr-icon-circle ic-airport-arch">🛫</div>
+          <div class="mgr-icon-title">أرشيف كل مطار</div>
+          <div class="mgr-icon-sub">القاهرة / سفنكس</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-drivers" data-title="أرشيف كل سائق" onclick="openManagerSection('sec-drivers', 'أرشيف كل سائق')">
+          <div class="mgr-icon-circle ic-driver-arch">🚘</div>
+          <div class="mgr-icon-title">أرشيف كل سائق</div>
+          <div class="mgr-icon-sub">بالاسم ورقم السيارة</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-invite" data-title="إضافة دعوة جديدة" onclick="openManagerSection('sec-invite', 'إضافة دعوة جديدة')">
+          <div class="mgr-icon-circle ic-invite">➕</div>
+          <div class="mgr-icon-title">إضافة دعوة جديدة</div>
+          <div class="mgr-icon-sub">رقم + سيارة + دور</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-users" data-title="إدارة الحسابات" onclick="openManagerSection('sec-users', 'إدارة الحسابات')">
+          <div class="mgr-icon-circle ic-users">👥</div>
+          <div class="mgr-icon-title">إدارة الحسابات</div>
+          <div class="mgr-icon-sub" id="tile-sub-users">49 حساب معتمد</div>
+        </div>
+
+        <div class="mgr-icon-tile pop-btn" data-sec="sec-alert" data-title="تنبيه صوتي للسائقين" onclick="openManagerSection('sec-alert', 'تنبيه صوتي للسائقين')">
+          <div class="mgr-icon-circle ic-alert">📢</div>
+          <div class="mgr-icon-title">تنبيه صوتي للسائقين</div>
+          <div class="mgr-icon-sub">إشعار فوري</div>
+        </div>
+      </div>
+
+      <!-- Back Bar (Shown ONLY when a single section is opened) -->
+      <div id="mgr-back-bar" class="mgr-back-bar mgr-panel-anim hidden">
+        <span class="mgr-active-title" id="mgr-active-section-title">القسم</span>
+        <button type="button" class="mgr-back-btn pop-btn" onclick="backToManagerHome()">← رجوع للقائمة</button>
+      </div>
+
+      <!-- 1. LIVE AIRPORTS -->
+      <div id="sec-live" class="mgr-section mgr-panel-anim hidden">
+        <div class="live-grid">
+          <div class="live-box">
+            <div class="live-box-head">
+              <strong>مطار القاهرة الدولي</strong>
+              <span class="live-tag">LIVE</span>
+            </div>
+            <div id="mgr-cairo-live"></div>
+          </div>
+
+          <div class="live-box">
+            <div class="live-box-head">
+              <strong>مطار سفنكس الدولي</strong>
+              <span class="live-tag">LIVE</span>
+            </div>
+            <div id="mgr-sphinx-live"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SPHINX DAILY CLOSING -->
+      <div id="sec-sphinx" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>تقفيل يومية مطار سفنكس الدولي فقط</span>
+            <span class="badge badge-blue">مدير التشغيل فقط</span>
+          </div>
+
+          <div class="form-grid" style="align-items: end;">
+            <div>
+              <label>تاريخ اليومية (مطار سفنكس)</label>
+              <input type="date" id="sphinx-close-date" onchange="renderAll()" />
+            </div>
+            <div>
+              <button type="button" class="btn btn-dark pop-btn" id="close-sphinx-btn" onclick="closeSphinxDay()">اعتماد وتقفيل يومية سفنكس</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-number" id="sphinx-day-count">0</div>
+              <div class="stat-caption">مشاوير سفنكس للتاريخ</div>
+            </div>
+            <div class="stat-tile" style="background: var(--green-soft); border-color: #A7F3D0;">
+              <div class="stat-number" id="sphinx-day-total" style="color: var(--green);">0 ج.م</div>
+              <div class="stat-caption">الإجمالي الكلي ليومية سفنكس</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number" id="sphinx-day-status" style="font-size: 14px; padding-top: 4px;">مفتوحة</div>
+              <div class="stat-caption">حالة اليومية</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>تاريخ اليومية</th>
+                  <th>عدد المشاوير</th>
+                  <th>الإجمالي المعتمد</th>
+                  <th>قُفلت بواسطة</th>
+                  <th>وقت التقفيل</th>
+                </tr>
+              </thead>
+              <tbody id="sphinx-closings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ARCHIVE PER AIRPORT -->
+      <div id="sec-airports" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>أرشيف كل مطار على حدة والتواريخ</span>
+            <button type="button" class="btn btn-sm btn-danger pop-btn" onclick="resetTripsAndQueue()">تصفير الكل</button>
+          </div>
+
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn pop-btn active" id="tab-apt-cairo" onclick="setAirportArchiveTab('مطار القاهرة الدولي')">مطار القاهرة الدولي</button>
+            <button type="button" class="sub-tab-btn pop-btn" id="tab-apt-sphinx" onclick="setAirportArchiveTab('مطار سفنكس الدولي')">مطار سفنكس الدولي</button>
+            <button type="button" class="sub-tab-btn pop-btn" id="tab-apt-all" onclick="setAirportArchiveTab('ALL')">جميع المطارات</button>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label>تصفية بالتاريخ</label>
+              <input type="date" id="apt-filter-date" onchange="renderAll()" />
+            </div>
+            <div>
+              <label>تصفية برقم السيارة أو السائق</label>
+              <input type="text" id="apt-filter-search" placeholder="مثال: س ف ن 305 أو اسم الكابتن..." oninput="renderAll()" />
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-number" id="apt-stat-count">0</div>
+              <div class="stat-caption">عدد المشاوير</div>
+            </div>
+            <div class="stat-tile" style="background: var(--green-soft); border-color: #A7F3D0;">
+              <div class="stat-number" id="apt-stat-sum" style="color: var(--green);">0 ج.م</div>
+              <div class="stat-caption">إجمالي المبالغ</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ والوقت</th>
+                  <th>المطار</th>
+                  <th>السائق</th>
+                  <th>رقم السيارة</th>
+                  <th>مندوب المطار</th>
+                  <th>من ← إلى</th>
+                  <th>السعر</th>
+                  <th>تعديل / حذف (مدير)</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-airport-archive-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ARCHIVE PER DRIVER WITH CAR PLATE -->
+      <div id="sec-drivers" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>أرشيف كل سائق على حدة برقم سيارته</span>
+            <span class="badge badge-blue">سجل تفصيلي بالكابتن واللوحة</span>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label>اختر السائق</label>
+              <select id="drv-archive-select" onchange="renderAll()"></select>
+            </div>
+            <div>
+              <label>تاريخ محدد (اختياري)</label>
+              <input type="date" id="drv-archive-date" onchange="renderAll()" />
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-number" id="drv-stat-car" style="font-size:16px; padding-top:4px;">—</div>
+              <div class="stat-caption">رقم سيارة السائق</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number" id="drv-stat-count">0</div>
+              <div class="stat-caption">عدد مشاوير السائق</div>
+            </div>
+            <div class="stat-tile" style="background: var(--green-soft); border-color: #A7F3D0;">
+              <div class="stat-number" id="drv-stat-sum" style="color: var(--green);">0 ج.م</div>
+              <div class="stat-caption">إجمالي حساب السائق</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ والوقت</th>
+                  <th>السائق</th>
+                  <th>رقم السيارة</th>
+                  <th>المطار</th>
+                  <th>مندوب المطار</th>
+                  <th>من ← إلى</th>
+                  <th>السعر</th>
+                  <th>تعديل / حذف (مدير)</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-driver-archive-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. CREATE NEW INVITE -->
+      <div id="sec-invite" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>إضافة دعوة وحساب جديد (مدير التشغيل فقط)</span>
+            <span class="badge badge-blue" id="total-invites-badge">49 دعوة</span>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>الدور الوظيفي</label>
+              <select id="new-invite-role">
+                <option value="driver">سائق</option>
+                <option value="rep">مندوب مطار</option>
+                <option value="manager">إدارة / مدير تشغيل</option>
+              </select>
+            </div>
+            <div>
+              <label>الاسم بالكامل</label>
+              <input type="text" id="new-invite-name" placeholder="مثال: كابتن سامي" />
+            </div>
+            <div>
+              <label>رقم السيارة (للسائق)</label>
+              <input type="text" id="new-invite-car" placeholder="مثال: س ف ن 4821" />
+            </div>
+            <div>
+              <label>رقم الهاتف</label>
+              <input type="tel" id="new-invite-phone" placeholder="01xxxxxxxxx" />
+            </div>
+            <div>
+              <label>كلمة المرور للدعوة</label>
+              <input type="text" id="new-invite-pass" placeholder="مثال: CT#131" />
+            </div>
+            <div>
+              <label>المطار الافتراضي</label>
+              <select id="new-invite-airport">
+                <option value="مطار القاهرة الدولي">مطار القاهرة الدولي</option>
+                <option value="مطار سفنكس الدولي">مطار سفنكس الدولي</option>
+                <option value="الكل">الكل (للإدارة)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary pop-btn" onclick="createNewInvite()">حفظ وتفعيل الدعوة الجديدة</button>
+        </div>
+      </div>
+
+      <!-- 6. MANAGE USERS & INVITES -->
+      <div id="sec-users" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>إدارة الدعوات والحسابات (مدير التشغيل فقط)</span>
+            <input type="text" id="search-users-input" placeholder="بحث بالاسم أو الرقم أو السيارة..." style="max-width:240px; padding:7px 10px; font-size:12px;" oninput="renderAll()" />
+          </div>
+          <div class="table-wrap" style="max-height: 380px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الدور</th>
+                  <th>رقم السيارة</th>
+                  <th>الهاتف</th>
+                  <th>كلمة المرور</th>
+                  <th>الحالة</th>
+                  <th>تحكم المدير</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-users-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. BROADCAST AUDIO ALERT & TEAM CHAT -->
+      <div id="sec-alert" class="mgr-section mgr-panel-anim hidden">
+        <div class="card card-featured">
+          <div class="card-header">
+            <span>إرسال تنبيه صوتي فوري لجميع السائقين</span>
+            <span class="badge badge-amber">نغمة تنبيه الإدارة</span>
+          </div>
+          <div class="field">
+            <label>نص رسالة التنبيه</label>
+            <input type="text" id="mgr-broadcast-msg" placeholder="اكتب رسالة التنبيه للسائقين..." />
+          </div>
+          <div class="dispatch-actions-row">
+            <button type="button" class="btn btn-dark pop-btn" onclick="sendManagerBroadcast()">إرسال التنبيه الصوتي الآن</button>
+            <button type="button" class="btn btn-primary pop-btn" onclick="openTeamChatModal()">💬 فتح دردشة الفريق</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= ASSIGN SPECIFIC DRIVER MODAL ================= -->
+  <div id="assign-driver-modal" class="modal">
+    <div class="modal-panel">
+      <div class="card-header">
+        <span>إرسال تشغيلة إلى سائق معين</span>
+        <button type="button" class="btn btn-sm btn-danger pop-btn" onclick="closeModal('assign-driver-modal')">إغلاق</button>
+      </div>
+      <div class="field">
+        <label>من (نقطة الانطلاق)</label>
+        <input type="text" id="specific-trip-from" readonly />
+      </div>
+      <div class="field">
+        <label>إلى (الوجهة)</label>
+        <input type="text" id="specific-trip-to" placeholder="مثال: الشيخ زايد / التجمع" />
+      </div>
+      <div class="field">
+        <label>سعر الرحلة (ج.م)</label>
+        <input type="number" id="specific-trip-price" placeholder="500" />
+      </div>
+      <div class="field">
+        <label>اختر السائق من الحاضرين في المطار</label>
+        <select id="specific-driver-select"></select>
+      </div>
+      <button type="button" class="btn btn-indigo pop-btn" onclick="dispatchToSpecificDriver()">إرسال التشغيلة للسائق المحدد</button>
+    </div>
+  </div>
+
+  <!-- ================= TEAM CHAT MODAL (DRIVER + REP + MANAGER) ================= -->
+  <div id="team-chat-modal" class="modal">
+    <div class="modal-panel">
+      <div class="card-header">
+        <span>دردشة الفريق (السائق • المندوب • المدير)</span>
+        <button type="button" class="btn btn-sm btn-danger pop-btn" onclick="closeModal('team-chat-modal')">إغلاق</button>
+      </div>
+      <div class="chat-messages-box" id="team-chat-messages"></div>
+      <div class="chat-compose-row">
+        <input type="text" id="team-chat-input" placeholder="اكتب رسالة أو تنبيه للفريق..." onkeydown="if(event.key==='Enter') sendTeamChatMessage()" />
+        <button type="button" class="btn btn-primary btn-sm pop-btn" onclick="sendTeamChatMessage()">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PERSISTENT INCOMING TRIP OVERLAY ================= -->
+  <div id="driver-trip-overlay" class="overlay-alert">
+    <div class="alert-card">
+      <span class="badge badge-blue">طلب رحلة جديد — بانتظار القبول</span>
+      <h2 style="margin-top:10px; font-size:20px;">لديك رحلة واردة الآن</h2>
+      <div class="trip-details-box" id="incoming-trip-info"></div>
+      <button type="button" class="btn btn-success pop-btn" style="font-size:17px; padding:16px;" onclick="acceptIncomingTrip()">موافق (قبول واستلام الرحلة)</button>
+    </div>
+  </div>
+
+  <!-- ================= MANAGER BROADCAST OVERLAY ================= -->
+  <div id="manager-msg-overlay" class="overlay-alert">
+    <div class="alert-card" style="border-color: var(--amber); animation: none;">
+      <span class="badge badge-amber">تنبيه من مدير التشغيل</span>
+      <h3 id="incoming-mgr-text" style="margin:18px 0; font-size:17px; line-height:1.5;"></h3>
+      <button type="button" class="btn btn-dark pop-btn" onclick="dismissManagerAlert()">تم الاطلاع</button>
+    </div>
+  </div>
+
+  <!-- ================= EDIT TRIP MODAL (MANAGER ONLY) ================= -->
+  <div id="edit-trip-modal" class="modal">
+    <div class="modal-panel">
+      <div class="card-header">
+        <span>تعديل بيانات المشوار (مدير التشغيل فقط)</span>
+        <button type="button" class="btn btn-sm btn-danger pop-btn" onclick="closeModal('edit-trip-modal')">إغلاق</button>
+      </div>
+      <input type="hidden" id="edit-trip-id" />
+      <div class="field">
+        <label>رقم السيارة</label>
+        <input type="text" id="edit-trip-car" />
+      </div>
+      <div class="field">
+        <label>من</label>
+        <input type="text" id="edit-trip-from" />
+      </div>
+      <div class="field">
+        <label>إلى</label>
+        <input type="text" id="edit-trip-to" />
+      </div>
+      <div class="field">
+        <label>السعر (ج.م)</label>
+        <input type="number" id="edit-trip-price" />
+      </div>
+      <button type="button" class="btn btn-primary pop-btn" onclick="saveEditedTrip()">حفظ التعديلات</button>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById('splash-screen').classList.add('hidden');
+    }, 3000);
+
+    // Luminous Pop & Light Burst on Button Press
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.pop-btn');
+      if (!btn) return;
+      btn.classList.add('pressed-glow');
+      btn.classList.remove('luminous-pop');
+      void btn.offsetWidth;
+      btn.classList.add('luminous-pop');
+
+      const rect = btn.getBoundingClientRect();
+      const wave = document.createElement('span');
+      const size = Math.max(rect.width, rect.height) * 1.15;
+      wave.className = 'ripple-wave';
+      wave.style.width = wave.style.height = size + 'px';
+      wave.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      wave.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(wave);
+      setTimeout(() => wave.remove(), 580);
+    });
+
+    document.addEventListener('pointerup', () => {
+      document.querySelectorAll('.pop-btn.pressed-glow').forEach(el => {
+        setTimeout(() => el.classList.remove('pressed-glow'), 140);
+      });
+    });
+
+    document.addEventListener('pointercancel', () => {
+      document.querySelectorAll('.pop-btn.pressed-glow').forEach(el => el.classList.remove('pressed-glow'));
+    });
+
+    let audioCtx = null;
+    let tripRingInterval = null;
+
+    function playTone(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        if (type === 'trip') {
+          [0, 0.24, 0.48, 0.72].forEach((offset, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(i % 2 === 0 ? 880 : 1174.66, now + offset);
+            gain.gain.setValueAtTime(0.28, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.23);
+          });
+          if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+        } else {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.22, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function startPersistentTripRing() {
+      if (tripRingInterval) return;
+      playTone('trip');
+      tripRingInterval = setInterval(() => {
+        playTone('trip');
+      }, 2500);
+    }
+
+    function stopPersistentTripRing() {
+      if (tripRingInterval) {
+        clearInterval(tripRingInterval);
+        tripRingInterval = null;
+      }
+    }
+
+    const CAR_PLATES = [
+      'ق هـ ر 101', 'ق هـ ر 204', 'س ف ن 305', 'ق هـ ر 412', 'س ف ن 519',
+      'ق هـ ر 620', 'ق هـ ر 731', 'س ف ن 842', 'ق هـ ر 953', 'س ف ن 108',
+      'ق هـ ر 219', 'ق هـ ر 328', 'س ف ن 437', 'ق هـ ر 546', 'س ف ن 655',
+      'ق هـ ر 764', 'ق هـ ر 873', 'س ف ن 982', 'ق هـ ر 114', 'س ف ن 225',
+      'ق هـ ر 336', 'ق هـ ر 447', 'س ف ن 558', 'ق هـ ر 669', 'س ف ن 770',
+      'ق هـ ر 881', 'س ف ن 992', 'ق هـ ر 135', 'ق هـ ر 246', 'س ف ن 357'
+    ];
+
+    const DEFAULT_INVITES = [
+      { phone: '01010000101', password: 'CT#101', name: 'كابتن أحمد السيد', carPlate: CAR_PLATES[0], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000102', password: 'CT#102', name: 'كابتن محمود حسن', carPlate: CAR_PLATES[1], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000103', password: 'CT#103', name: 'كابتن كريم عادل', carPlate: CAR_PLATES[2], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000104', password: 'CT#104', name: 'كابتن مصطفى إبراهيم', carPlate: CAR_PLATES[3], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000105', password: 'CT#105', name: 'كابتن محمد علي', carPlate: CAR_PLATES[4], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000106', password: 'CT#106', name: 'كابتن إسلام سعيد', carPlate: CAR_PLATES[5], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000107', password: 'CT#107', name: 'كابتن عمرو جمال', carPlate: CAR_PLATES[6], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000108', password: 'CT#108', name: 'كابتن تامر حسين', carPlate: CAR_PLATES[7], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000109', password: 'CT#109', name: 'كابتن وليد خالد', carPlate: CAR_PLATES[8], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000110', password: 'CT#110', name: 'كابتن هاني سمير', carPlate: CAR_PLATES[9], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000111', password: 'CT#111', name: 'كابتن شريف منصور', carPlate: CAR_PLATES[10], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000112', password: 'CT#112', name: 'كابتن حسام الدين', carPlate: CAR_PLATES[11], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000113', password: 'CT#113', name: 'كابتن رامي نبيل', carPlate: CAR_PLATES[12], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000114', password: 'CT#114', name: 'كابتن أيمن فتحي', carPlate: CAR_PLATES[13], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000115', password: 'CT#115', name: 'كابتن ياسر محمود', carPlate: CAR_PLATES[14], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000116', password: 'CT#116', name: 'كابتن علاء الدين', carPlate: CAR_PLATES[15], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000117', password: 'CT#117', name: 'كابتن كرم عبد الله', carPlate: CAR_PLATES[16], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000118', password: 'CT#118', name: 'كابتن سامح مجدي', carPlate: CAR_PLATES[17], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000119', password: 'CT#119', name: 'كابتن طارق فؤاد', carPlate: CAR_PLATES[18], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000120', password: 'CT#120', name: 'كابتن بلال يوسف', carPlate: CAR_PLATES[19], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000121', password: 'CT#121', name: 'كابتن أدهم صلاح', carPlate: CAR_PLATES[20], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000122', password: 'CT#122', name: 'كابتن حازم أشرف', carPlate: CAR_PLATES[21], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000123', password: 'CT#123', name: 'كابتن زياد طارق', carPlate: CAR_PLATES[22], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000124', password: 'CT#124', name: 'كابتن مينا جرجس', carPlate: CAR_PLATES[23], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000125', password: 'CT#125', name: 'كابتن وائل كمال', carPlate: CAR_PLATES[24], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000126', password: 'CT#126', name: 'كابتن رضا عبد العزيز', carPlate: CAR_PLATES[25], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000127', password: 'CT#127', name: 'كابتن نادر رمضان', carPlate: CAR_PLATES[26], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01010000128', password: 'CT#128', name: 'كابتن صابر سليمان', carPlate: CAR_PLATES[27], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000129', password: 'CT#129', name: 'كابتن أمير عاطف', carPlate: CAR_PLATES[28], role: 'driver', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01010000130', password: 'CT#130', name: 'كابتن فادي شوقي', carPlate: CAR_PLATES[29], role: 'driver', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000201', password: 'RP#201', name: 'أ. طارق محمود', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000202', password: 'RP#202', name: 'أ. أحمد كمال', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000203', password: 'RP#203', name: 'أ. كريم حسام', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000204', password: 'RP#204', name: 'أ. محمد صلاح', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000205', password: 'RP#205', name: 'أ. عمر شريف', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000206', password: 'RP#206', name: 'أ. مصطفى عادل', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000207', password: 'RP#207', name: 'أ. هيثم سعيد', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000208', password: 'RP#208', name: 'أ. وليد نبيل', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000209', password: 'RP#209', name: 'أ. محمود فؤاد', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000210', password: 'RP#210', name: 'أ. حسام مجدي', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000211', password: 'RP#211', name: 'أ. إيهاب خالد', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000212', password: 'RP#212', name: 'أ. تامر رمضان', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01120000213', password: 'RP#213', name: 'أ. رامي جمال', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000214', password: 'RP#214', name: 'أ. سامح يوسف', carPlate: '—', role: 'rep', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01120000215', password: 'RP#215', name: 'أ. أشرف منصور', carPlate: '—', role: 'rep', airport: 'مطار سفنكس الدولي', active: true },
+      { phone: '01200000301', password: 'MG#301', name: 'مدير التشغيل العام', carPlate: '—', role: 'manager', airport: 'الكل', active: true },
+      { phone: '01200000302', password: 'MG#302', name: 'نائب مدير التشغيل', carPlate: '—', role: 'manager', airport: 'الكل', active: true },
+      { phone: '01200000303', password: 'MG#303', name: 'مشرف وردية مطار القاهرة', carPlate: '—', role: 'manager', airport: 'مطار القاهرة الدولي', active: true },
+      { phone: '01200000304', password: 'MG#304', name: 'مشرف وردية مطار سفنكس', carPlate: '—', role: 'manager', airport: 'مطار سفنكس الدولي', active: true }
+    ];
+
+    const STORAGE_KEY = 'captin_tours_pro_v11';
+    let selectedLoginRole = 'driver';
+    let openedManagerSec = null;
+    let openedManagerTitle = '';
+    let activeAirportArchiveTab = 'مطار القاهرة الدولي';
+    let currentUser = JSON.parse(sessionStorage.getItem('captin_current_user_v11') || 'null');
+    let lastNotifiedTripId = null;
+    let lastNotifiedBroadcastId = null;
+    let lastNotifiedChatId = null;
+
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      users: DEFAULT_INVITES,
+      queue: [],
+      repAttendance: {},
+      pendingTrip: null,
+      trips: [],
+      sphinxClosings: [],
+      broadcast: null,
+      teamMessages: []
+    };
+
+    if (!Array.isArray(appState.teamMessages)) {
+      appState.teamMessages = [];
+    }
+
+    function isManagerAuthorized() {
+      return Boolean(currentUser && currentUser.role === 'manager');
+    }
+
+    function syncState(newState) {
+      appState = newState;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderAll();
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        appState = JSON.parse(e.newValue);
+        renderAll();
+      }
+    });
+
+    function openManagerSection(secId, titleText) {
+      if (!isManagerAuthorized()) return;
+      openedManagerSec = secId;
+      openedManagerTitle = titleText || '';
+      applyManagerSoloView();
+    }
+
+    function backToManagerHome() {
+      openedManagerSec = null;
+      openedManagerTitle = '';
+      applyManagerSoloView();
+    }
+
+    function applyManagerSoloView() {
+      const gridEl = document.getElementById('mgr-home-grid');
+      const backBarEl = document.getElementById('mgr-back-bar');
+      const titleEl = document.getElementById('mgr-active-section-title');
+      const allSections = document.querySelectorAll('.mgr-section');
+
+      if (!openedManagerSec) {
+        gridEl.classList.remove('hidden');
+        backBarEl.classList.add('hidden');
+        allSections.forEach(sec => sec.classList.add('hidden'));
+      } else {
+        gridEl.classList.add('hidden');
+        backBarEl.classList.remove('hidden');
+        titleEl.textContent = openedManagerTitle;
+        allSections.forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== openedManagerSec);
+        });
+      }
+    }
+
+    function setAirportArchiveTab(tabVal) {
+      activeAirportArchiveTab = tabVal;
+      document.getElementById('tab-apt-cairo').classList.toggle('active', tabVal === 'مطار القاهرة الدولي');
+      document.getElementById('tab-apt-sphinx').classList.toggle('active', tabVal === 'مطار سفنكس الدولي');
+      document.getElementById('tab-apt-all').classList.toggle('active', tabVal === 'ALL');
+      renderAll();
+    }
+
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      document.querySelectorAll('.role-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.role === role);
+      });
+      document.getElementById('login-airport-group').style.display = (role === 'manager') ? 'none' : 'block';
+    }
+
+    function quickFill(role, phone, pin, airport) {
+      selectLoginRole(role);
+      document.getElementById('login-phone').value = phone;
+      document.getElementById('login-pin').value = pin;
+      if (airport && airport !== 'الكل') {
+        document.getElementById('login-airport').value = airport;
+      }
+    }
+
+    function applyRepDefaultOrigin() {
+      if (currentUser && currentUser.role === 'rep') {
+        const fromInput = document.getElementById('trip-from');
+        if (fromInput && !fromInput.value.trim()) {
+          fromInput.value = currentUser.airport;
+        }
+      }
+    }
+
+    function handleLogin() {
+      const phone = document.getElementById('login-phone').value.trim();
+      const pin = document.getElementById('login-pin').value.trim();
+      const airport = document.getElementById('login-airport').value;
+
+      if (!phone || !pin) return alert('يرجى إدخال رقم الهاتف وكلمة المرور');
+
+      const user = appState.users.find(u => u.phone === phone);
+      if (!user) return alert('هذا الرقم غير مسجل. يجب إضافة دعوة من مدير التشغيل أولاً.');
+      if (user.role !== selectedLoginRole) return alert('نوع الحساب المختار لا يطابق صلاحية هذا الرقم.');
+      if (user.password !== pin) return alert('كلمة المرور غير صحيحة.');
+      if (user.active === false) return alert('هذا الحساب موقوف حالياً من قبل مدير التشغيل.');
+
+      if (selectedLoginRole !== 'manager') {
+        user.airport = airport;
+        syncState(appState);
+      }
+
+      openedManagerSec = null;
+      currentUser = user;
+      sessionStorage.setItem('captin_current_user_v11', JSON.stringify(currentUser));
+      if (currentUser.role === 'rep') {
+        document.getElementById('trip-from').value = currentUser.airport;
+      }
+      requestAppPermissions();
+      renderAll();
+    }
+
+    function logout() {
+      stopPersistentTripRing();
+      openedManagerSec = null;
+      currentUser = null;
+      sessionStorage.removeItem('captin_current_user_v11');
+      renderAll();
+    }
+
+    function toggleDriverAttendance() {
+      if (!currentUser || currentUser.role !== 'driver') return;
+      const freshUser = appState.users.find(u => u.phone === currentUser.phone);
+      if (!freshUser || freshUser.active === false) {
+        alert('تم إيقاف حسابك من مدير التشغيل');
+        return logout();
+      }
+
+      const idx = appState.queue.findIndex(q => q.phone === currentUser.phone);
+      if (idx >= 0) {
+        appState.queue.splice(idx, 1);
+      } else {
+        const now = new Date();
+        appState.queue.push({
+          phone: currentUser.phone,
+          name: currentUser.name,
+          carPlate: freshUser.carPlate || 'غير محدد',
+          airport: currentUser.airport,
+          timestamp: now.getTime(),
+          timeStr: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          dateStr: now.toISOString().split('T')[0]
+        });
+        appState.queue.sort((a, b) => a.timestamp - b.timestamp);
+      }
+      syncState(appState);
+    }
+
+    function acceptIncomingTrip() {
+      const trip = appState.pendingTrip;
+      if (!trip || !currentUser || trip.targetPhone !== currentUser.phone) return;
+
+      stopPersistentTripRing();
+      const now = new Date();
+      const freshDriver = appState.users.find(u => u.phone === currentUser.phone);
+      appState.queue = appState.queue.filter(q => q.phone !== currentUser.phone);
+      appState.trips.unshift({
+        id: trip.id,
+        driverPhone: currentUser.phone,
+        driverName: currentUser.name,
+        carPlate: (freshDriver && freshDriver.carPlate) || trip.carPlate || 'غير محدد',
+        repPhone: trip.repPhone || '',
+        repName: trip.repName || 'مندوب المطار',
+        airport: trip.airport,
+        from: trip.from,
+        to: trip.to,
+        price: Number(trip.price),
+        dateStr: now.toISOString().split('T')[0],
+        timeStr: now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      appState.pendingTrip = null;
+      document.getElementById('driver-trip-overlay').classList.remove('show');
+      syncState(appState);
+    }
+
+    function toggleRepAttendance() {
+      if (!currentUser || currentUser.role !== 'rep') return;
+      const cur = appState.repAttendance[currentUser.phone];
+      if (cur && cur.present) {
+        delete appState.repAttendance[currentUser.phone];
+      } else {
+        appState.repAttendance[currentUser.phone] = {
+          name: currentUser.name,
+          airport: currentUser.airport,
+          timeStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+          present: true
+        };
+      }
+      if (!document.getElementById('trip-from').value.trim()) {
+        document.getElementById('trip-from').value = currentUser.airport;
+      }
+      syncState(appState);
+    }
+
+    function dispatchTrip() {
+      if (!currentUser || currentUser.role !== 'rep') return;
+      const from = (document.getElementById('trip-from').value.trim() || currentUser.airport);
+      const to = document.getElementById('trip-to').value.trim();
+      const price = document.getElementById('trip-price').value.trim();
+
+      if (!from || !to || !price) return alert('يرجى إدخال نقطة الانطلاق والوجهة والسعر');
+
+      const airportQueue = appState.queue
+        .filter(q => q.airport === currentUser.airport)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (!airportQueue.length) {
+        return alert('لا يوجد سائقون مسجلون حضور حالياً في ' + currentUser.airport);
+      }
+
+      const firstDriver = airportQueue[0];
+      appState.pendingTrip = {
+        id: 'TRP-' + Date.now(),
+        from,
+        to,
+        price: Number(price),
+        airport: currentUser.airport,
+        repPhone: currentUser.phone,
+        repName: currentUser.name,
+        targetPhone: firstDriver.phone,
+        targetName: firstDriver.name,
+        targetMobile: firstDriver.phone,
+        carPlate: firstDriver.carPlate || 'غير محدد',
+        skippedPhones: [],
+        createdAt: Date.now()
+      };
+
+      document.getElementById('trip-from').value = currentUser.airport;
+      document.getElementById('trip-to').value = '';
+      document.getElementById('trip-price').value = '';
+      syncState(appState);
+    }
+
+    function openAssignSpecificDriverModal() {
+      if (!currentUser || currentUser.role !== 'rep') return;
+      const airportQueue = appState.queue
+        .filter(q => q.airport === currentUser.airport)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (!airportQueue.length) {
+        return alert('لا يوجد سائقون حاضرون في ' + currentUser.airport + ' لإرسال تشغيلة إليهم.');
+      }
+
+      const fromVal = document.getElementById('trip-from').value.trim() || currentUser.airport;
+      const toVal = document.getElementById('trip-to').value.trim();
+      const priceVal = document.getElementById('trip-price').value.trim();
+
+      document.getElementById('specific-trip-from').value = fromVal;
+      document.getElementById('specific-trip-to').value = toVal;
+      document.getElementById('specific-trip-price').value = priceVal;
+
+      const selectEl = document.getElementById('specific-driver-select');
+      selectEl.innerHTML = airportQueue.map((d, idx) =>
+        `<option value="${d.phone}">#${idx + 1} ${d.name} — سيارة: ${d.carPlate || '—'} (${d.phone})</option>`
+      ).join('');
+
+      document.getElementById('assign-driver-modal').classList.add('show');
+    }
+
+    function dispatchToSpecificDriver() {
+      if (!currentUser || currentUser.role !== 'rep') return;
+      const from = document.getElementById('specific-trip-from').value.trim() || currentUser.airport;
+      const to = document.getElementById('specific-trip-to').value.trim();
+      const price = document.getElementById('specific-trip-price').value.trim();
+      const chosenPhone = document.getElementById('specific-driver-select').value;
+
+      if (!to || !price) return alert('يرجى إدخال الوجهة والسعر');
+
+      const chosenDriver = appState.queue.find(q => q.phone === chosenPhone && q.airport === currentUser.airport);
+      if (!chosenDriver) return alert('السائق المختار لم يعد متواجداً في طابور المطار.');
+
+      appState.pendingTrip = {
+        id: 'TRP-' + Date.now(),
+        from,
+        to,
+        price: Number(price),
+        airport: currentUser.airport,
+        repPhone: currentUser.phone,
+        repName: currentUser.name,
+        targetPhone: chosenDriver.phone,
+        targetName: chosenDriver.name,
+        targetMobile: chosenDriver.phone,
+        carPlate: chosenDriver.carPlate || 'غير محدد',
+        skippedPhones: [],
+        createdAt: Date.now()
+      };
+
+      document.getElementById('trip-from').value = currentUser.airport;
+      document.getElementById('trip-to').value = '';
+      document.getElementById('trip-price').value = '';
+      closeModal('assign-driver-modal');
+      syncState(appState);
+    }
+
+    function cancelAndPassNext() {
+      if (!currentUser || currentUser.role !== 'rep') return;
+      const trip = appState.pendingTrip;
+      if (!trip) return;
+
+      const skipped = [...(trip.skippedPhones || []), trip.targetPhone];
+      const nextDrivers = appState.queue
+        .filter(q => q.airport === trip.airport && !skipped.includes(q.phone))
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (!nextDrivers.length) {
+        alert('لا يوجد سائقون آخرون في الدور حالياً، تم إلغاء الطلب.');
+        appState.pendingTrip = null;
+      } else {
+        trip.skippedPhones = skipped;
+        trip.targetPhone = nextDrivers[0].phone;
+        trip.targetName = nextDrivers[0].name;
+        trip.targetMobile = nextDrivers[0].phone;
+        trip.carPlate = nextDrivers[0].carPlate || 'غير محدد';
+        trip.id = 'TRP-' + Date.now();
+      }
+      syncState(appState);
+    }
+
+    function openTeamChatModal() {
+      if (!currentUser) return;
+      renderTeamChatMessages();
+      document.getElementById('team-chat-modal').classList.add('show');
+    }
+
+    function sendTeamChatMessage() {
+      if (!currentUser) return;
+      const inputEl = document.getElementById('team-chat-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const roleAr = currentUser.role === 'manager' ? 'مدير التشغيل' : currentUser.role === 'rep' ? 'مندوب المطار' : 'سائق';
+      if (!Array.isArray(appState.teamMessages)) appState.teamMessages = [];
+      appState.teamMessages.push({
+        id: 'CHAT-' + Date.now(),
+        senderPhone: currentUser.phone,
+        senderName: currentUser.name,
+        senderRole: roleAr,
+        airport: currentUser.airport || 'الكل',
+        text,
+        timeStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      inputEl.value = '';
+      playTone('manager');
+      syncState(appState);
+      renderTeamChatMessages();
+    }
+
+    function renderTeamChatMessages() {
+      const box = document.getElementById('team-chat-messages');
+      if (!box) return;
+      const msgs = appState.teamMessages || [];
+      if (!msgs.length) {
+        box.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:12px; padding:24px;">لا توجد رسائل بعد. ابدأ الدردشة مع السائقين والمندوبين والمدير.</div>';
+        return;
+      }
+      box.innerHTML = msgs.map(m => {
+        const mine = currentUser && m.senderPhone === currentUser.phone;
+        return `
+          <div class="chat-msg-bubble ${mine ? 'mine' : ''}">
+            <div class="chat-msg-meta">
+              <span><strong>${m.senderName}</strong> <span class="badge badge-blue">${m.senderRole}</span></span>
+              <span>${m.timeStr}</span>
+            </div>
+            <div class="chat-msg-text">${m.text}</div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function closeSphinxDay() {
+      if (!isManagerAuthorized()) return alert('غير مصرح: هذا الإجراء لمدير التشغيل فقط.');
+      const dateInput = document.getElementById('sphinx-close-date');
+      const targetDate = dateInput.value || new Date().toISOString().split('T')[0];
+
+      const alreadyClosed = (appState.sphinxClosings || []).some(c => c.dateStr === targetDate);
+      if (alreadyClosed) {
+        return alert('تم تقفيل يومية مطار سفنكس لهذا التاريخ مسبقاً.');
+      }
+
+      const sphinxTrips = appState.trips.filter(
+        t => t.airport === 'مطار سفنكس الدولي' && t.dateStr === targetDate
+      );
+      const totalAmount = sphinxTrips.reduce((sum, t) => sum + Number(t.price), 0);
+
+      if (!confirm(`تأكيد تقفيل يومية مطار سفنكس بتاريخ ${targetDate}؟\nعدد المشاوير: ${sphinxTrips.length}\nالإجمالي الكلي: ${totalAmount} ج.م`)) {
+        return;
+      }
+
+      if (!appState.sphinxClosings) appState.sphinxClosings = [];
+      appState.sphinxClosings.unshift({
+        dateStr: targetDate,
+        tripsCount: sphinxTrips.length,
+        totalAmount,
+        closedBy: currentUser.name,
+        closedAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      appState.queue = appState.queue.filter(q => q.airport !== 'مطار سفنكس الدولي');
+      syncState(appState);
+      alert(`تم اعتماد وتقفيل يومية مطار سفنكس (${targetDate}) بإجمالي ${totalAmount} ج.م`);
+    }
+
+    function createNewInvite() {
+      if (!isManagerAuthorized()) return alert('غير مصرح: هذا الإجراء لمدير التشغيل فقط.');
+      const role = document.getElementById('new-invite-role').value;
+      const name = document.getElementById('new-invite-name').value.trim();
+      const carPlate = document.getElementById('new-invite-car').value.trim() || (role === 'driver' ? 'غير محدد' : '—');
+      const phone = document.getElementById('new-invite-phone').value.trim();
+      const password = document.getElementById('new-invite-pass').value.trim();
+      const airport = document.getElementById('new-invite-airport').value;
+
+      if (!name || !phone || !password) return alert('يرجى إدخال الاسم ورقم الهاتف وكلمة المرور للدعوة');
+      if (appState.users.some(u => u.phone === phone)) return alert('هذا الرقم مسجل بالفعل في النظام');
+
+      appState.users.unshift({
+        phone,
+        password,
+        name,
+        carPlate: role === 'driver' ? carPlate : '—',
+        role,
+        airport: role === 'manager' ? 'الكل' : airport,
+        active: true
+      });
+
+      document.getElementById('new-invite-name').value = '';
+      document.getElementById('new-invite-car').value = '';
+      document.getElementById('new-invite-phone').value = '';
+      document.getElementById('new-invite-pass').value = '';
+      syncState(appState);
+      alert('تم إنشاء الدعوة وتفعيل الحساب بنجاح');
+    }
+
+    function sendManagerBroadcast() {
+      if (!isManagerAuthorized()) return alert('غير مصرح: هذا الإجراء لمدير التشغيل فقط.');
+      const msg = document.getElementById('mgr-broadcast-msg').value.trim();
+      if (!msg) return;
+      appState.broadcast = {
+        id: 'MSG-' + Date.now(),
+        text: msg,
+        timeStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      };
+      if (!Array.isArray(appState.teamMessages)) appState.teamMessages = [];
+      appState.teamMessages.push({
+        id: 'CHAT-' + Date.now(),
+        senderPhone: currentUser.phone,
+        senderName: currentUser.name,
+        senderRole: 'مدير التشغيل',
+        airport: 'الكل',
+        text: '📢 تنبيه: ' + msg,
+        timeStr: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+      document.getElementById('mgr-broadcast-msg').value = '';
+      syncState(appState);
+      alert('تم إرسال التنبيه الصوتي وإضافته لدردشة الفريق');
+    }
+
+    function dismissManagerAlert() {
+      document.getElementById('manager-msg-overlay').classList.remove('show');
+    }
+
+    function toggleUserStatus(phone) {
+      if (!isManagerAuthorized()) return alert('غير مصرح: التعديل متاح لمدير التشغيل فقط.');
+      const u = appState.users.find(x => x.phone === phone);
+      if (!u) return;
+      u.active = !u.active;
+      if (!u.active) appState.queue = appState.queue.filter(q => q.phone !== phone);
+      syncState(appState);
+    }
+
+    function deleteInviteUser(phone) {
+      if (!isManagerAuthorized()) return alert('غير مصرح: الحذف متاح لمدير التشغيل فقط.');
+      if (!confirm('حذف هذه الدعوة نهائياً من النظام؟')) return;
+      appState.users = appState.users.filter(u => u.phone !== phone);
+      appState.queue = appState.queue.filter(q => q.phone !== phone);
+      syncState(appState);
+    }
+
+    function openEditTrip(id) {
+      if (!isManagerAuthorized()) return alert('غير مصرح: التعديل متاح لمدير التشغيل فقط.');
+      const t = appState.trips.find(x => x.id === id);
+      if (!t) return;
+      if (t.airport === 'مطار سفنكس الدولي' && (appState.sphinxClosings || []).some(c => c.dateStr === t.dateStr)) {
+        return alert('لا يمكن تعديل مشوار ضمن يومية مقفلة لمطار سفنكس.');
+      }
+      document.getElementById('edit-trip-id').value = t.id;
+      document.getElementById('edit-trip-car').value = t.carPlate || '';
+      document.getElementById('edit-trip-from').value = t.from;
+      document.getElementById('edit-trip-to').value = t.to;
+      document.getElementById('edit-trip-price').value = t.price;
+      openModal('edit-trip-modal');
+    }
+
+    function saveEditedTrip() {
+      if (!isManagerAuthorized()) return alert('غير مصرح: التعديل متاح لمدير التشغيل فقط.');
+      const id = document.getElementById('edit-trip-id').value;
+      const t = appState.trips.find(x => x.id === id);
+      if (!t) return;
+      t.carPlate = document.getElementById('edit-trip-car').value.trim() || t.carPlate;
+      t.from = document.getElementById('edit-trip-from').value.trim();
+      t.to = document.getElementById('edit-trip-to').value.trim();
+      t.price = Number(document.getElementById('edit-trip-price').value);
+      closeModal('edit-trip-modal');
+      syncState(appState);
+    }
+
+    function deleteTrip(id) {
+      if (!isManagerAuthorized()) return alert('غير مصرح: الحذف متاح لمدير التشغيل فقط.');
+      const t = appState.trips.find(x => x.id === id);
+      if (t && t.airport === 'مطار سفنكس الدولي' && (appState.sphinxClosings || []).some(c => c.dateStr === t.dateStr)) {
+        return alert('لا يمكن حذف مشوار ضمن يومية مقفلة لمطار سفنكس.');
+      }
+      if (!confirm('هل أنت متأكد من حذف هذا المشوار نهائياً؟')) return;
+      appState.trips = appState.trips.filter(x => x.id !== id);
+      syncState(appState);
+    }
+
+    function resetTripsAndQueue() {
+      if (!isManagerAuthorized()) return alert('غير مصرح: هذا الإجراء لمدير التشغيل فقط.');
+      if (!confirm('تصفير جميع سجلات الحضور والمشاوير والبدء من الصفر؟')) return;
+      appState.queue = [];
+      appState.repAttendance = {};
+      appState.pendingTrip = null;
+      appState.trips = [];
+      appState.sphinxClosings = [];
+      syncState(appState);
+    }
+
+    function renderQueueList(airport, includeCallButton = false) {
+      const list = appState.queue
+        .filter(q => q.airport === airport)
+        .sort((a, b) => a.timestamp - b.timestamp);
+
+      if (!list.length) {
+        return '<div style="font-size:12px; color:#94A3B8; text-align:center; padding:12px;">لا يوجد سائقون في الدور حالياً</div>';
+      }
+
+      return list.map((item, idx) => `
+        <div class="queue-item ${idx === 0 ? 'first' : ''}">
+          <div>
+            <span class="rank-circle">${idx + 1}</span>
+            <strong>${item.name}</strong>
+            <span class="car-plate-tag">${item.carPlate || '—'}</span>
+          </div>
+          <div class="queue-item-right">
+            ${includeCallButton && item.phone ? `<a href="tel:${item.phone}" class="call-driver-btn pop-btn">📞 اتصال (${item.phone})</a>` : ''}
+            <span style="font-size:11px; color:#CBD5E1;">${item.timeStr}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderManagerActionCell(tripId) {
+      if (!isManagerAuthorized()) return '<span class="badge badge-amber">مقفل</span>';
+      return `
+        <button type="button" class="btn btn-sm btn-primary pop-btn" onclick="openEditTrip('${tripId}')">تعديل</button>
+        <button type="button" class="btn btn-sm btn-danger pop-btn" onclick="deleteTrip('${tripId}')">حذف</button>
+      `;
+    }
+
+    function renderAll() {
+      const loginView = document.getElementById('login-view');
+      const driverView = document.getElementById('driver-view');
+      const repView = document.getElementById('rep-view');
+      const managerView = document.getElementById('manager-view');
+      const logoutBtn = document.getElementById('logout-btn');
+      const teamChatBtn = document.getElementById('team-chat-btn');
+
+      loginView.classList.add('hidden');
+      driverView.classList.add('hidden');
+      repView.classList.add('hidden');
+      managerView.classList.add('hidden');
+
+      if (!currentUser) {
+        stopPersistentTripRing();
+        loginView.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        teamChatBtn.classList.add('hidden');
+        return;
+      }
+
+      logoutBtn.classList.remove('hidden');
+      teamChatBtn.classList.remove('hidden');
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      // Notify on new chat message from another user
+      const msgs = appState.teamMessages || [];
+      if (msgs.length) {
+        const latest = msgs[msgs.length - 1];
+        if (latest.senderPhone !== currentUser.phone && lastNotifiedChatId !== latest.id) {
+          lastNotifiedChatId = latest.id;
+          playTone('manager');
+          if (document.getElementById('team-chat-modal').classList.contains('show')) {
+            renderTeamChatMessages();
+          }
+        }
+      }
+
+      // DRIVER VIEW
+      if (currentUser.role === 'driver') {
+        driverView.classList.remove('hidden');
+        const freshD = appState.users.find(u => u.phone === currentUser.phone) || currentUser;
+        document.getElementById('driver-welcome').textContent = `أهلاً ${currentUser.name} (${currentUser.phone})`;
+        document.getElementById('driver-car-tag').textContent = `رقم السيارة: ${freshD.carPlate || 'غير محدد'}`;
+        document.getElementById('driver-airport-tag').textContent = currentUser.airport;
+
+        const myQIndex = appState.queue
+          .filter(q => q.airport === currentUser.airport)
+          .sort((a, b) => a.timestamp - b.timestamp)
+          .findIndex(q => q.phone === currentUser.phone);
+
+        const attendBtn = document.getElementById('driver-attend-btn');
+        const attendText = document.getElementById('attend-btn-text');
+        const attendInfo = document.getElementById('driver-attend-info');
+
+        if (myQIndex >= 0) {
+          const myRecord = appState.queue.find(q => q.phone === currentUser.phone);
+          attendBtn.classList.add('present');
+          attendText.textContent = 'متواجد (حاضر)';
+          attendInfo.textContent = `ترتيبك في الدور: #${myQIndex + 1} • وقت الحضور: ${myRecord.timeStr}`;
+        } else {
+          attendBtn.classList.remove('present');
+          attendText.textContent = 'تسجيل حضور';
+          attendInfo.textContent = 'اضغط لتسجيل الحضور والدخول في الدور بأسبقية الوقت';
+        }
+
+        document.getElementById('driver-live-queue').innerHTML = renderQueueList(currentUser.airport, false);
+
+        const myTodayTrips = appState.trips.filter(t => t.driverPhone === currentUser.phone && t.dateStr === todayStr);
+        const total = myTodayTrips.reduce((s, t) => s + Number(t.price), 0);
+        document.getElementById('driver-today-count').textContent = myTodayTrips.length;
+        document.getElementById('driver-today-total').textContent = `${total} ج.م`;
+
+        document.getElementById('driver-archive-body').innerHTML = myTodayTrips.map(t => `
+          <tr>
+            <td><span class="badge badge-blue">${t.repName || 'مندوب المطار'}</span></td>
+            <td><span class="badge badge-blue">${t.carPlate || freshD.carPlate || '—'}</span></td>
+            <td>${t.from}</td>
+            <td>${t.to}</td>
+            <td><strong>${t.price} ج.م</strong></td>
+            <td>${t.dateStr} • ${t.timeStr}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748B;">لا توجد مشاوير مسجلة اليوم</td></tr>';
+
+        const pTrip = appState.pendingTrip;
+        if (pTrip && pTrip.targetPhone === currentUser.phone) {
+          document.getElementById('incoming-trip-info').innerHTML = `
+            <div><strong>مندوب المطار:</strong> ${pTrip.repName}</div>
+            <div style="margin-top:6px;"><strong>رقم السيارة:</strong> ${pTrip.carPlate || freshD.carPlate || '—'}</div>
+            <div style="margin-top:6px;"><strong>من:</strong> ${pTrip.from}</div>
+            <div style="margin-top:6px;"><strong>إلى:</strong> ${pTrip.to}</div>
+            <div style="margin-top:6px;"><strong>المطار:</strong> ${pTrip.airport}</div>
+            <div class="trip-price-big">${pTrip.price} ج.م</div>
+          `;
+          document.getElementById('driver-trip-overlay').classList.add('show');
+          startPersistentTripRing();
+          if (lastNotifiedTripId !== pTrip.id) {
+            lastNotifiedTripId = pTrip.id;
+            sendSystemNotification('رحلة جديدة من ' + pTrip.repName, `من ${pTrip.from} إلى ${pTrip.to} - ${pTrip.price} ج.م`);
+          }
+        } else {
+          stopPersistentTripRing();
+          document.getElementById('driver-trip-overlay').classList.remove('show');
+        }
+
+        if (appState.broadcast && lastNotifiedBroadcastId !== appState.broadcast.id) {
+          lastNotifiedBroadcastId = appState.broadcast.id;
+          document.getElementById('incoming-mgr-text').textContent = appState.broadcast.text;
+          document.getElementById('manager-msg-overlay').classList.add('show');
+          playTone('manager');
+          sendSystemNotification('تنبيه من مدير التشغيل', appState.broadcast.text);
+        }
+      } else {
+        stopPersistentTripRing();
+      }
+
+      // REP VIEW
+      if (currentUser.role === 'rep') {
+        repView.classList.remove('hidden');
+        document.getElementById('rep-header-title').textContent = `${currentUser.name} (${currentUser.airport})`;
+        applyRepDefaultOrigin();
+
+        const repAtt = appState.repAttendance[currentUser.phone];
+        const repBtn = document.getElementById('rep-attend-btn');
+        const repStatus = document.getElementById('rep-attend-status');
+        if (repAtt && repAtt.present) {
+          repBtn.textContent = 'حاضر الآن';
+          repStatus.textContent = `مسجل حضور منذ الساعة ${repAtt.timeStr}`;
+        } else {
+          repBtn.textContent = 'تسجيل حضور المندوب';
+          repStatus.textContent = 'الحالة: غير مسجل حضور';
+        }
+
+        const pendingCard = document.getElementById('rep-pending-card');
+        if (appState.pendingTrip && appState.pendingTrip.airport === currentUser.airport) {
+          pendingCard.classList.remove('hidden');
+          const dPhone = appState.pendingTrip.targetPhone;
+          document.getElementById('rep-pending-details').innerHTML = `
+            السائق المستلم: <b>${appState.pendingTrip.targetName}</b> (سيارة: <b>${appState.pendingTrip.carPlate || '—'}</b>)<br/>
+            الهاتف المسجل: <b>${dPhone}</b><br/>
+            المسار: <b>${appState.pendingTrip.from}</b> ← <b>${appState.pendingTrip.to}</b> (${appState.pendingTrip.price} ج.م)
+          `;
+          document.getElementById('rep-pending-call-wrap').innerHTML =
+            `<a href="tel:${dPhone}" class="btn btn-success btn-sm pop-btn">📞 اتصال على السائق (${dPhone})</a>`;
+        } else {
+          pendingCard.classList.add('hidden');
+        }
+
+        document.getElementById('rep-live-queue').innerHTML = renderQueueList(currentUser.airport, true);
+
+        const airportTrips = appState.trips.filter(t => t.airport === currentUser.airport);
+        document.getElementById('rep-trips-body').innerHTML = airportTrips.map(t => `
+          <tr>
+            <td>${t.driverName}</td>
+            <td><span class="badge badge-blue">${t.carPlate || '—'}</span></td>
+            <td>${t.from} ← ${t.to}</td>
+            <td><strong>${t.price} ج.م</strong></td>
+            <td>${t.dateStr} • ${t.timeStr}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="5" style="text-align:center; color:#64748B;">لا توجد رحلات مؤكدة بعد</td></tr>';
+      }
+
+      // MANAGER VIEW
+      if (isManagerAuthorized()) {
+        managerView.classList.remove('hidden');
+        applyManagerSoloView();
+
+        document.getElementById('mgr-welcome-name').textContent = `أهلاً، ${currentUser.name}`;
+        const totalRevenueAll = appState.trips.reduce((s, t) => s + Number(t.price), 0);
+
+        document.getElementById('kpi-live-drivers').textContent = appState.queue.length;
+        document.getElementById('kpi-total-trips').textContent = appState.trips.length;
+        document.getElementById('kpi-total-revenue').textContent = `${totalRevenueAll} ج.م`;
+
+        document.getElementById('tile-sub-live').textContent = `${appState.queue.length} سائق في الدور`;
+        document.getElementById('tile-sub-users').textContent = `${appState.users.length} حساب معتمد`;
+        document.getElementById('total-invites-badge').textContent = `${appState.users.length} دعوة`;
+
+        document.getElementById('mgr-cairo-live').innerHTML = renderQueueList('مطار القاهرة الدولي', false);
+        document.getElementById('mgr-sphinx-live').innerHTML = renderQueueList('مطار سفنكس الدولي', false);
+
+        // 2. Sphinx Daily Closing
+        const sphinxDateInput = document.getElementById('sphinx-close-date');
+        if (!sphinxDateInput.value) sphinxDateInput.value = todayStr;
+        const selectedSphinxDate = sphinxDateInput.value;
+
+        const sphinxDayTrips = appState.trips.filter(
+          t => t.airport === 'مطار سفنكس الدولي' && t.dateStr === selectedSphinxDate
+        );
+        const sphinxDaySum = sphinxDayTrips.reduce((s, t) => s + Number(t.price), 0);
+        const isSphinxClosed = (appState.sphinxClosings || []).some(c => c.dateStr === selectedSphinxDate);
+
+        document.getElementById('tile-sub-sphinx').textContent = isSphinxClosed ? 'مقفلة للتاريخ' : `${sphinxDaySum} ج.م مفتوحة`;
+        document.getElementById('sphinx-day-count').textContent = sphinxDayTrips.length;
+        document.getElementById('sphinx-day-total').textContent = `${sphinxDaySum} ج.م`;
+
+        const statusEl = document.getElementById('sphinx-day-status');
+        const closeBtn = document.getElementById('close-sphinx-btn');
+        if (isSphinxClosed) {
+          statusEl.innerHTML = '<span class="badge badge-red">مقفلة ومعتمدة</span>';
+          closeBtn.disabled = true;
+          closeBtn.style.opacity = '0.5';
+          closeBtn.textContent = 'تم تقفيل اليومية';
+        } else {
+          statusEl.innerHTML = '<span class="badge badge-green">مفتوحة للتشغيل</span>';
+          closeBtn.disabled = false;
+          closeBtn.style.opacity = '1';
+          closeBtn.textContent = 'اعتماد وتقفيل يومية سفنكس';
+        }
+
+        document.getElementById('sphinx-closings-body').innerHTML = (appState.sphinxClosings || []).map(c => `
+          <tr>
+            <td><strong>${c.dateStr}</strong></td>
+            <td>${c.tripsCount} مشوار</td>
+            <td><strong style="color:var(--green);">${c.totalAmount} ج.م</strong></td>
+            <td>${c.closedBy}</td>
+            <td>${c.closedAt}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="5" style="text-align:center; color:#64748B;">لا توجد يوميات مقفلة لمطار سفنكس بعد</td></tr>';
+
+        // 3. Archive per Airport
+        const aptDate = document.getElementById('apt-filter-date').value;
+        const aptSearch = (document.getElementById('apt-filter-search').value || '').trim().toLowerCase();
+
+        const aptFilteredTrips = appState.trips.filter(t => {
+          if (activeAirportArchiveTab !== 'ALL' && t.airport !== activeAirportArchiveTab) return false;
+          if (aptDate && t.dateStr !== aptDate) return false;
+          if (aptSearch) {
+            const hay = `${t.driverName} ${t.carPlate || ''} ${t.repName || ''} ${t.from} ${t.to}`.toLowerCase();
+            if (!hay.includes(aptSearch)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('apt-stat-count').textContent = aptFilteredTrips.length;
+        document.getElementById('apt-stat-sum').textContent = aptFilteredTrips.reduce((s, t) => s + Number(t.price), 0) + ' ج.م';
+
+        document.getElementById('mgr-airport-archive-body').innerHTML = aptFilteredTrips.map(t => `
+          <tr>
+            <td><strong>${t.dateStr}</strong><br/><small>${t.timeStr}</small></td>
+            <td>${t.airport}</td>
+            <td>${t.driverName}</td>
+            <td><span class="badge badge-blue">${t.carPlate || '—'}</span></td>
+            <td>${t.repName || '-'}</td>
+            <td>${t.from} ← ${t.to}</td>
+            <td><strong>${t.price} ج.م</strong></td>
+            <td style="white-space:nowrap;">${renderManagerActionCell(t.id)}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center; color:#64748B;">لا توجد سجلات لهذا المطار أو التاريخ</td></tr>';
+
+        // 4. Archive per Driver with Car Plate
+        const drvSelect = document.getElementById('drv-archive-select');
+        const prevDrv = drvSelect.value;
+        const allDrivers = appState.users.filter(u => u.role === 'driver');
+        drvSelect.innerHTML = allDrivers.map(d =>
+          `<option value="${d.phone}">${d.name} — (${d.carPlate || 'بدون رقم'})</option>`
+        ).join('');
+        if (prevDrv && allDrivers.some(d => d.phone === prevDrv)) {
+          drvSelect.value = prevDrv;
+        }
+        const selectedDrvPhone = drvSelect.value || (allDrivers[0] && allDrivers[0].phone);
+        const selectedDrvObj = allDrivers.find(d => d.phone === selectedDrvPhone);
+        const drvDateFilter = document.getElementById('drv-archive-date').value;
+
+        const drvTrips = appState.trips.filter(t => {
+          if (t.driverPhone !== selectedDrvPhone) return false;
+          if (drvDateFilter && t.dateStr !== drvDateFilter) return false;
+          return true;
+        });
+
+        document.getElementById('drv-stat-car').textContent = (selectedDrvObj && selectedDrvObj.carPlate) || '—';
+        document.getElementById('drv-stat-count').textContent = drvTrips.length;
+        document.getElementById('drv-stat-sum').textContent = drvTrips.reduce((s, t) => s + Number(t.price), 0) + ' ج.م';
+
+        document.getElementById('mgr-driver-archive-body').innerHTML = drvTrips.map(t => `
+          <tr>
+            <td><strong>${t.dateStr}</strong><br/><small>${t.timeStr}</small></td>
+            <td>${t.driverName}</td>
+            <td><span class="badge badge-blue">${t.carPlate || (selectedDrvObj && selectedDrvObj.carPlate) || '—'}</span></td>
+            <td>${t.airport}</td>
+            <td>${t.repName || '-'}</td>
+            <td>${t.from} ← ${t.to}</td>
+            <td><strong>${t.price} ج.م</strong></td>
+            <td style="white-space:nowrap;">${renderManagerActionCell(t.id)}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center; color:#64748B;">لا توجد مشاوير مسجلة لهذا السائق</td></tr>';
+
+        // 6. Users Table
+        const searchQ = (document.getElementById('search-users-input')?.value || '').trim().toLowerCase();
+        const filteredUsers = appState.users.filter(u =>
+          !searchQ ||
+          u.name.toLowerCase().includes(searchQ) ||
+          u.phone.includes(searchQ) ||
+          (u.carPlate || '').toLowerCase().includes(searchQ)
+        );
+
+        document.getElementById('mgr-users-body').innerHTML = filteredUsers.map(u => {
+          const roleLabel = u.role === 'driver' ? 'سائق' : u.role === 'rep' ? 'مندوب' : 'إدارة';
+          const isSelf = u.phone === currentUser.phone;
+          return `
+            <tr>
+              <td><strong>${u.name}</strong></td>
+              <td>${roleLabel}</td>
+              <td><span class="badge badge-blue">${u.carPlate || '—'}</span></td>
+              <td>${u.phone}</td>
+              <td><span class="badge badge-blue">${u.password}</span></td>
+              <td><span class="badge ${u.active ? 'badge-green' : 'badge-red'}">${u.active ? 'نشط' : 'موقوف'}</span></td>
+              <td style="white-space:nowrap;">
+                ${isSelf ? '<span style="font-size:11px;color:#64748B;">حسابك</span>' : `
+                  <button type="button" class="btn btn-sm pop-btn ${u.active ? 'btn-danger' : 'btn-success'}" onclick="toggleUserStatus('${u.phone}')">
+                    ${u.active ? 'إيقاف' : 'إرجاع'}
+                  </button>
+                  <button type="button" class="btn btn-sm btn-dark pop-btn" onclick="deleteInviteUser('${u.phone}')">حذف</button>
+                `}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    async function requestAppPermissions() {
+      try {
+        if ('Notification' in window && Notification.permission === 'default') {
+          await Notification.requestPermission();
+        }
+        if ('wakeLock' in navigator) {
+          await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    function sendSystemNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body });
+      }
+    }
+
+    function openModal(id) {
+      if (id === 'edit-trip-modal' && !isManagerAuthorized()) {
+        return alert('غير مصرح: التعديل متاح لمدير التشغيل فقط.');
+      }
+      document.getElementById(id).classList.add('show');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    renderAll();
+  </script>
+</body>
+</html>
